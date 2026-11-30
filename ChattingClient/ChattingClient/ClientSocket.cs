@@ -124,7 +124,7 @@ namespace MineSearch
                         {
                             content += command[i] + " ";
                         }
-                        SendMsg("/tell", content);
+                        SendToRoom("/tell", content);
                     }
                     if (command[0] == "/load")
                     {

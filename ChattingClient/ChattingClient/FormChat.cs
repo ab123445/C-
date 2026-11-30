@@ -23,6 +23,7 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
         //    roomNumber = a;
         //}
 
+        
         internal void sendToMainThread(string c, string d)
         {
             if (this.InvokeRequired)
@@ -30,6 +31,7 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
                 this.BeginInvoke(new Action(() => sendToMainThread(c, d)));
                 return;
             }
+            
             if (c == "/msgbox")
             {
                 Settings(d);
@@ -85,6 +87,22 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
             }
         }
 
+        public void TellMessages(string data)
+        {
+            string[] command = data.Split(" ");
+            int roomNum = int.Parse(command[0]);
+            if (roomNum == roomNumber)
+            {
+                DateTime dt = DateTime.Now;
+                string senderName = command[1];
+                string content = "";
+                for (int i = 2; i < command.Length - 1; i++)
+                {
+                    content += " " + command[i];
+                }
+                ShowingMessage(content, senderName, dt.Hour, dt.Minute);
+            }
+        }
         public void LoadMessages(string s)
         {
             string[] command = s.Split(" ");

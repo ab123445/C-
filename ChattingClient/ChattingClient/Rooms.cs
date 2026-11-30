@@ -26,6 +26,9 @@ namespace ChattingClient
 
         private void BtnRoom1_Click(object sender, EventArgs e)
         {
+
+
+
             LoadChatData(1);
             FormChat formBase = new(client, name, 1);
 
@@ -34,7 +37,13 @@ namespace ChattingClient
 
             //formBase.Close();
             formChats.Add(1, formBase);
+            formBase.setCloseEvent(new Action(() => closechat(1)));
             formBase.Show();
+        }
+
+        public void closechat(int num)
+        {
+            formChats.Remove(num);
         }
 
         private void BtnRoom2_Click(object sender, EventArgs e)
@@ -66,6 +75,7 @@ namespace ChattingClient
             Login login = new();
             login.ShowDialog();
             name = login.getName();
+            lblName.Text = name;
             client.start();
             Thread t1 = new Thread(new ThreadStart(() => client.work())); //여기있는 클라이언트 start 지워야 함
             t1.IsBackground = true;
@@ -97,9 +107,18 @@ namespace ChattingClient
             }
             //
             //
-           int chatnum = int.Parse(data.Split(" ")[0]);
-            FormChat fc = formChats[chatnum];
-            fc.loadChatdata_room(data);
+            if (command == "/load")
+            {
+                int chatnum = int.Parse(data.Split(" ")[0]);
+                FormChat fc = formChats[chatnum];
+                fc.loadChatdata_room(data);
+            }
+            else if (command == "/tell")
+            {
+                int chatnum = int.Parse(data.Split(" ")[0]);
+                FormChat fc = formChats[chatnum];
+                fc.TellMessages(data);
+            }
 
             //formChats.Add(3, formBase);
             //action(s);
