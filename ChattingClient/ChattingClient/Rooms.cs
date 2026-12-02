@@ -26,19 +26,16 @@ namespace ChattingClient
 
         private void BtnRoom1_Click(object sender, EventArgs e)
         {
-
-
-
+            if (formChats.Keys.Contains(1))
+            {
+                formChats[1].Focus();
+                return;
+            }
             LoadChatData(1);
-            FormChat formBase = new(client, name, 1);
-
-            //Thread t1 = new Thread(() => LoadChatData(1,formBase.loadChatdata_room));
-            //t1.Start();
-
-            //formBase.Close();
-            formChats.Add(1, formBase);
-            formBase.setCloseEvent(new Action(() => closechat(1)));
-            formBase.Show();
+            FormChat formChat = new(client, name, 1);
+            formChat.setCloseEvent(new Action(() => closechat(1)));
+            formChats.Add(1, formChat);
+            formChat.Show();
         }
 
         public void closechat(int num)
@@ -48,24 +45,31 @@ namespace ChattingClient
 
         private void BtnRoom2_Click(object sender, EventArgs e)
         {
+            if (formChats.Keys.Contains(2))
+            {
+                formChats[2].Focus();
+                return;
+            }
             LoadChatData(2);
-            FormChat formBase = new(client, name, 2);
-
-            //Thread t1 = new Thread(() => LoadChatData(2,formBase.loadChatdata_room));
-            //t1.Start();
-            formChats.Add(2, formBase);
-            formBase.Show();
+            FormChat formChat = new(client, name, 2);
+            formChat.setCloseEvent(new Action(() => closechat(2)));
+            formChats.Add(2, formChat);
+            formChat.Show();
             
         }
 
         private void BtnRoom3_Click(object sender, EventArgs e)
         {
+            if (formChats.Keys.Contains(3))
+            {
+                formChats[3].Focus();
+                return;
+            }
             LoadChatData(3);
-            FormChat formBase = new(client, name, 3);
-            //Thread t1 = new Thread(() => LoadChatData(3,formBase.loadChatdata_room));
-            //t1.Start();
-            formChats.Add(3, formBase);
-            formBase.Show();
+            FormChat formChat = new(client, name, 3);
+            formChat.setCloseEvent(new Action(() => closechat(3)));
+            formChats.Add(3, formChat);
+            formChat.Show();
             
         }
 

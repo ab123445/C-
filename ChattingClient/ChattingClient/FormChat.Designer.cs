@@ -69,7 +69,7 @@
             lblName.TabIndex = 6;
             lblName.Text = "이름";
             // 
-            // FormBase
+            // FormChat
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -78,8 +78,9 @@
             Controls.Add(flowLayoutPanel1);
             Controls.Add(textBox_query);
             Controls.Add(button_send1);
-            Name = "FormBase";
+            Name = "FormChat";
             Text = "FormBase";
+            FormClosed += FormChat_FormClosed;
             Load += FormBase_Load;
             ResumeLayout(false);
             PerformLayout();

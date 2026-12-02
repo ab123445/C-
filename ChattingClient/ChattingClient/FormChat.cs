@@ -23,7 +23,14 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
         //    roomNumber = a;
         //}
 
-        
+        Action CloseEvent;
+        public void setCloseEvent(Action closeEvent)
+        {
+            CloseEvent = closeEvent;
+        }
+
+
+
         internal void sendToMainThread(string c, string d)
         {
             if (this.InvokeRequired)
@@ -31,7 +38,7 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
                 this.BeginInvoke(new Action(() => sendToMainThread(c, d)));
                 return;
             }
-            
+
             if (c == "/msgbox")
             {
                 Settings(d);
@@ -106,7 +113,7 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
         public void LoadMessages(string s)
         {
             string[] command = s.Split(" ");
-            
+
             string senderName = command[1];
 
             string AMPM = command[3];///////
@@ -138,7 +145,7 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
         private void FormBase_Load(object sender, EventArgs e)
         {
             client.socksend($"/setName {name}\n");
-            
+
             lblName.Text = name;
         }
         /* tell을 받아서 showingMessage를 실행
@@ -323,6 +330,11 @@ namespace WinFormsApp1 //저장될 때 이름에 \n 이 써짐
                 ShowingMyMessage(content, hour, minute);
 
 
+        }
+
+        private void FormChat_FormClosed(object sender, FormClosedEventArgs e)
+        {
+            CloseEvent();
         }
     }
 }
